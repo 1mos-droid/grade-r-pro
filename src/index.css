@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-slate-50 text-slate-900 dark:bg-[#0a0a0a] dark:text-white antialiased transition-colors duration-300;
+  margin: 0;
+}
+
+/* Glassmorphism that adapts to both modes */
+.glass {
+  @apply bg-white/70 dark:bg-white/5 backdrop-blur-md border border-slate-200 dark:border-white/10;
+}
