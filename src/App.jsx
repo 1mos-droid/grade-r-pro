@@ -3,13 +3,18 @@ import Dashboard from './components/Dashboard';
 import SemesterView from './components/SemesterView';
 import CourseDetail from './components/CourseDetail';
 import Settings from './components/Settings';
+import Auth from './components/Auth'; // New Auth Component
+import { useData } from './context/DataContext';
 
 export default function App() {
+  const { user } = useData(); // Check if user is logged in
+  
   const [view, setView] = useState('dashboard');
   const [currentSemester, setCurrentSemester] = useState(null);
   const [currentCourse, setCurrentCourse] = useState(null);
   const [isDark, setIsDark] = useState(true);
 
+  // Theme Logic
   useEffect(() => {
     const stored = localStorage.getItem('theme');
     if (stored === 'light') {
@@ -31,12 +36,15 @@ export default function App() {
 
   const handleSelectSemester = (semData) => { setCurrentSemester(semData); setView('semester'); };
   const handleSelectCourse = (courseData) => { setCurrentCourse(courseData); setView('course'); };
-  
-  const handleLogout = () => {
-    if (confirm("Are you sure you want to log out?")) {
-      window.location.reload();
-    }
-  };
+
+  // --- AUTH GUARD ---
+  if (!user) {
+    return (
+        <div className="transition-colors duration-300 bg-slate-50 dark:bg-[#0a0a0a]">
+            <Auth />
+        </div>
+    );
+  }
 
   return (
     <div className="min-h-screen transition-colors duration-300 bg-slate-50 dark:bg-[#0a0a0a] text-slate-900 dark:text-white">
@@ -66,7 +74,6 @@ export default function App() {
       {view === 'settings' && (
         <Settings 
             onBack={() => setView('dashboard')} 
-            onLogout={handleLogout}
             isDark={isDark}
             toggleTheme={toggleTheme}
         />
